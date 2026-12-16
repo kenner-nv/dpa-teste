@@ -248,18 +248,19 @@ function init(){
      MÉTODO — a tela fica fixa enquanto as etapas avançam
      ===================================================== */
   const mN = $('#mstepN'), mT = $('#mstepT'), mP = $('#mstepP'), mI = $('#mstepI'), mLis = $$('#mtrack li'), mbar = $('#mbar');
-  let mCur = 0;
+  let mCur = 0, mTl;
   function setStep(i){
     if (i === mCur) return; const dir = i > mCur ? 1 : -1; mCur = i;
     mLis.forEach((li,k) => { li.classList.toggle('is-on', k === i); li.classList.toggle('is-done', k < i); });
-    gsap.timeline({ defaults: { ease: E } })
+    if (mTl) mTl.kill(); // rolagem rápida: a troca nova não briga com a anterior
+    mTl = gsap.timeline({ defaults: { ease: E } })
       .to([mN, mT], { yPercent: -110 * dir, duration: .4, ease: 'expo.in' }, 0)
       .to(mP, { opacity: 0, y: -10 * dir, duration: .3, ease: 'power2.in' }, 0)
       .add(() => { mN.textContent = pad(i+1); mT.textContent = PASSOS[i][0]; mP.textContent = PASSOS[i][1]; mI.innerHTML = PASSOS[i][2]; }, .4)
       .to(mI, { scale: .3, opacity: 0, duration: .3, ease: 'power2.in' }, .08)
-      .fromTo(mI, { scale: .3, opacity: 0, rotate: -40 * dir }, { scale: 1, opacity: 1, rotate: 0, duration: .8, ease: 'back.out(1.8)' }, .42)
-      .fromTo([mN, mT], { yPercent: 110 * dir }, { yPercent: 0, duration: .9, stagger: .06 }, .4)
-      .fromTo(mP, { opacity: 0, y: 12 * dir }, { opacity: 1, y: 0, duration: .8 }, .55);
+      .fromTo(mI, { scale: .3, opacity: 0, rotate: -40 * dir }, { scale: 1, opacity: 1, rotate: 0, duration: .8, ease: 'back.out(1.8)', immediateRender: false }, .42)
+      .fromTo([mN, mT], { yPercent: 110 * dir }, { yPercent: 0, duration: .9, stagger: .06, immediateRender: false }, .4)
+      .fromTo(mP, { opacity: 0, y: 12 * dir }, { opacity: 1, y: 0, duration: .8, immediateRender: false }, .55);
   }
   const mST = ScrollTrigger.create({
     trigger: '#metodo', start: 'top top', end: 'bottom bottom', scrub: true, // 200px por troca = 2 giros da roda; o conteúdo fica 'sticky'
