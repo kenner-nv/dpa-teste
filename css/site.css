@@ -434,9 +434,9 @@ a.ct:hover span{color:var(--ink)}
 .ftr__mid nav a:hover{background:var(--ink);color:var(--y)}
 .ftr__ct{display:flex;flex-direction:column;font:600 15px var(--f-d)}
 .ftr__soc{display:flex;gap:8px}
-.ftr__soc a{width:52px;height:52px;border-radius:50% 0 50% 50%;display:grid;place-items:center;background:var(--ink);color:var(--y);transition:background .35s,color .35s,border-radius .6s var(--ease)}
+.ftr__soc a,.ftr__soc button{width:52px;height:52px;border-radius:50% 0 50% 50%;display:grid;place-items:center;background:var(--ink);color:var(--y);transition:background .35s,color .35s,border-radius .6s var(--ease)}
 .ftr__soc svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ftr__soc a:hover{background:var(--white);color:var(--ink);border-radius:50%}
+.ftr__soc a:hover,.ftr__soc button:hover{background:var(--white);color:var(--ink);border-radius:50%}
 .ftr__bot{display:flex;justify-content:space-between;gap:20px;font-size:14px;padding-top:20px;border-top:1px solid rgba(17,17,17,.2)}
 
 /* =================== CURSOR =================== */
@@ -516,6 +516,7 @@ a.ct:hover span{color:var(--ink)}
 .sem-mov *,.sem-mov *::before,.sem-mov *::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
 
 /* ---------- versão final ---------- */
-/* rede ainda sem endereço: aparece apagada, sem cara de botão quebrado */
-.ftr__soc .soc-breve{display:flex;align-items:center;gap:8px;padding-left:6px;opacity:.55;cursor:default}
-.ftr__soc .soc-breve small{font:600 13px var(--f-d)}
+/* rede ainda sem endereço: ícone igual aos outros, sem link; o aviso aparece ao lado do mouse */
+.ftr__soc .soc-breve{cursor:default}
+.breve{position:fixed;left:0;top:0;z-index:400;padding:8px 14px;border-radius:999px;background:var(--ink);color:var(--y);font:700 14px var(--f-d);white-space:nowrap;pointer-events:none;box-shadow:0 6px 18px rgba(17,17,17,.28);opacity:0;transition:opacity .2s}
+.breve.is-on{opacity:1}
