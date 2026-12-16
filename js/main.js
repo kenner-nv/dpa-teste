@@ -143,9 +143,12 @@ function init(){
       .fromTo(nova, { y: sobe }, { y: 0, duration: .85, ease: EIO }, 0)
       .to(velha, { y: -sobe, duration: .85, ease: EIO }, 0);
     if (REDUCED) tl.progress(1); // sem movimento: só troca a palavra e a foto
+    preparaProxima();
   }
+  /* baixa só a foto que entra na próxima troca, não todas de uma vez */
+  const preparaProxima = () => { const l = SITE.fotos[vez]; new Image().src = `img/hero/${l[(fotoDe[vez] + 1) % l.length]}.webp`; };
   const startWords = () => { clearInterval(wordTimer);
-    SITE.fotos.flat().forEach(n => { new Image().src = `img/hero/${n}.webp`; }); // deixa as próximas prontas
+    preparaProxima();
     wordTimer = setInterval(() => heroVisible() && !document.hidden && nextWord(), RITMO); };
   addEventListener('resize', () => { word.style.width = larg(wi) + 'px'; medeTitulo(); });
   /* as fotos acompanham o mouse de leve dentro das letras */
@@ -274,6 +277,9 @@ function init(){
      TRABALHOS — faixas: a do centro se abre, as outras esperam ao lado
      ===================================================== */
   const fx = $('#fx'), tr = $('#fxTrack'), its = $$('.fx__it'), dots = $$('#fxDots button'), N = TRAB;
+  /* as fotos das faixas só são baixadas quando a seção está chegando */
+  const perto = new IntersectionObserver(([e]) => { if (e.isIntersecting) { $$('img', fx).forEach(im => im.loading = 'eager'); perto.disconnect(); } }, { rootMargin: '1200px 0px' });
+  perto.observe(fx);
   let fi = N, fTimer = null, fIn = false, fHover = false, fBusy = false, fPronto = false;
   function medir(){ const v = fx.clientWidth, cel = v < 821, gut = parseFloat(getComputedStyle($('.wrap')).paddingLeft);
     fx.style.setProperty('--wa', (cel ? v - 2*gut : Math.min(v * .6, 1080)) + 'px'); fx.style.setProperty('--ws', (cel ? v * .4 : Math.max(120, v * .135)) + 'px'); }
