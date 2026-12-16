@@ -25,9 +25,9 @@ window.logo3d = async ({ tela, alvo, inicio, ano, parado, aoComecar }) => {
   Object.assign(sol.shadow.camera, { left: -13, right: 13, top: 10, bottom: -10, near: 1, far: 40 }); cena.add(sol, sol.target);
 
   const mat = (c, rug) => new T.MeshStandardMaterial({ color: c, roughness: rug, metalness: 0 });
-  const BRANCO = mat('#f7f6f3', .36), FAIXA = new T.MeshPhysicalMaterial({ color: '#FBC300', roughness: .7, specularIntensity: .15 });
+  const BRANCO = mat('#f7f6f3', .36), FAIXA = new T.MeshPhysicalMaterial({ color: '#EAB000', roughness: .7, specularIntensity: .15 });
   /* o disco é fundo: cor da marca com um degradê leve, sem sombra por cima */
-  const gd = document.createElement('canvas'); gd.width = 4; gd.height = 256; const gx = gd.getContext('2d'), gr = gx.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#F9CC1C'); gr.addColorStop(.45, '#F2BE0A'); gr.addColorStop(1, '#D79F00'); gx.fillStyle = gr; gx.fillRect(0, 0, 4, 256);
+  const gd = document.createElement('canvas'); gd.width = 4; gd.height = 256; const gx = gd.getContext('2d'), gr = gx.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#EDB90A'); gr.addColorStop(.45, '#E0A900'); gr.addColorStop(1, '#C48E00'); gx.fillStyle = gr; gx.fillRect(0, 0, 4, 256);
   const gt = new T.CanvasTexture(gd); gt.colorSpace = T.SRGBColorSpace; const DISCO = new T.MeshBasicMaterial({ map: gt });
 
   /* ---------- letras: mesmo contorno do logo ---------- */
