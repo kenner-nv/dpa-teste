@@ -81,6 +81,17 @@ const mostra = i => { fi = (i + fotos.length) % fotos.length; $('#lbI').src = fo
 const amplia = (l, i) => { fotos = l; mostra(i); $('#lbP').style.visibility = $('#lbN').style.visibility = l.length > 1 ? '' : 'hidden'; abre($('#lb')); };
 $('#lbP').onclick = () => mostra(fi - 1); $('#lbN').onclick = () => mostra(fi + 1);
 const trabs = D.portfolio.filter(t => t.ativo !== false).map(t => ({ src: foto(t.foto), legenda: `${t.tipo}: ${t.nome}` }));
+/* galeria de trabalhos: 3 linhas, o resto fica no "Mostrar mais" */
+if ($('#trabs')) {
+  const g = $('#trabs'), mais = $('#trabsMais'), celular = matchMedia('(max-width:820px)'); // mesma largura do kit.css
+  const ajusta = () => mais.hidden = g.children.length <= (celular.matches ? 6 : 12);
+  g.classList.add('curta'); mais.setAttribute('aria-expanded', 'false'); ajusta(); celular.addEventListener('change', ajusta);
+  mais.onclick = () => {
+    const curta = g.classList.toggle('curta');
+    mais.textContent = curta ? 'Mostrar mais' : 'Mostrar menos'; mais.setAttribute('aria-expanded', String(!curta));
+    if (curta) mais.scrollIntoView({ block: 'center' }); // ao recolher, não deixa a pessoa perdida lá embaixo
+  };
+}
 if ($('#trabs')) $('#trabs').onclick = e => { const b = e.target.closest('button'); if (b) amplia(trabs, +b.dataset.i); };
 addEventListener('keydown', e => { const j = ['#lb', '#arte', '#ped'].map(s => $(s)).find(x => !x.hidden); if (!j) return;
   if (e.key === 'Escape') fecha(j); if (j.id === 'lb' && e.key === 'ArrowRight') mostra(fi + 1); if (j.id === 'lb' && e.key === 'ArrowLeft') mostra(fi - 1);
