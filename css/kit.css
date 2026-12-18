@@ -66,6 +66,14 @@ h1,h2,h3{font-family:var(--d);letter-spacing:-.03em;line-height:1.08}
 /* entrada do título: cada linha sobe de trás da própria base */
 .tl{display:block}.tl>span{display:inline-block}
 .anima .tl{clip-path:inset(-.3em -.1em -.02em -.1em)}.anima .tl>span{transform:translateY(1.25em)}
+/* o título já nasce escondido (classe posta no <head>), para não aparecer e sumir antes de animar */
+.ab-pre .tl{clip-path:inset(-.3em -.1em -.02em -.1em)}.ab-pre .tl>span{transform:translateY(1.25em)}
+/* animações desligadas no sistema: tudo aparece aos poucos, sem movimento */
+@keyframes abSuave{from{opacity:0}to{opacity:1}}
+.ab-pre .ab__pe{opacity:0}.ab-pre .vai .ab__pe{opacity:1;transition:opacity .8s .45s} /* texto e atalhos acompanham a entrada */
+.ab-suave .ab__tx,.ab-suave .ab__alvo,.ab-suave .ab__3d{animation:abSuave 1.2s ease-out .15s both}
+.ab-suave .ab__pe{animation:abSuave 1.1s ease-out .6s both}
+.ab-suave .ab__ft{animation:abSuave 1.4s ease-out both}
 .anima.vai .tl>span{transform:none;transition:transform .75s cubic-bezier(.16,1,.3,1)}.anima.vai .tl:nth-child(2)>span{transition-delay:.11s}
 .ab__alvo{align-self:center;height:min(43svh,30vw,390px);margin:0 0 clamp(18px,4svh,50px)}
 .ab__alvo img{height:100%;margin:auto}
@@ -298,6 +306,7 @@ a.ln__e{display:flex;gap:6px;width:fit-content;margin-top:3px}a.ln__e svg{flex:n
   .ln__s{grid-column:1/-1;gap:12px;padding:12px 0;border-block:1px solid var(--l)}.ln__s dd{font-size:15px}
   .det,.sf .det{grid-column:1/-1;padding-top:14px}.det dl{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}.pac{width:100%}
   .ln,.ls__c+.ln{grid-template-columns:112px minmax(0,1fr)}.ln:not(.sf)>.ln__v{grid-column:1;display:block}.ln:not(.sf)>.ln__v+.ln__a{grid-column:2}.ln>.ln__d{grid-column:1/-1}
+  .ab-pre .ano{opacity:0}.ab-pre .vai .ano{opacity:1;transition:opacity .4s .4s}
   .anima .ano{opacity:0}.anima.vai .ano{opacity:1;transition:opacity .4s .4s}
   .conv{padding:24px 20px}.conv div:last-child,.conv .bt,.conv .add{width:100%}
   .cts span{font-size:15px}.rp__in{flex-direction:column;gap:8px}

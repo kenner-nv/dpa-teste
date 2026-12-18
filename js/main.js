@@ -143,7 +143,7 @@ function init(){
     if (wtl) wtl.progress(1);
     const prev = wi, j = vez; wi = (wi + 1) % PALAVRAS.length; vez = (vez + 1) % 3;
     fotoDe[j] = (fotoDe[j] + 1) % SITE.fotos[j].length;
-    const velha = jans[j].firstElementChild, nova = fotoJan(j, fotoDe[j]), sobe = j === 1 ? -402 : 402; jans[j].append(nova);
+    const velha = jans[j].firstElementChild, nova = fotoJan(j, fotoDe[j]), sobe = j === 1 ? -402 : 402; if (REDUCED) nova.style.opacity = '0'; jans[j].append(nova); // já nasce invisível: sem piscar antes da fusão
     const tl = wtl = gsap.timeline({ defaults: { ease: E }, onComplete: () => { velha.remove(); wtl = null; } });
     if (REDUCED){ // sem movimento: palavra e foto trocam por fusão suave (só opacidade)
       const dePrev = letras(prev), deNova = letras(wi);
