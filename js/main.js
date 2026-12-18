@@ -122,6 +122,14 @@ function init(){
     /* quem chega de outra página direto numa seção (ex.: /#midia-kit) não espera a abertura */
     const ancora = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
     if (REDUCED || ancora) tl.progress(1);
+    /* animações desligadas no sistema: sem deslizar nem girar, só aparece aos poucos (opacidade) */
+    if (REDUCED && !ancora){
+      const alvos = ['.hdr', '#heroLogo', '.hero__title', '.hero__lead', '.hero__ctas'].map(s => $(s)).filter(Boolean);
+      const veu = document.createElement('div'); // cortina escura que clareia, em vez de o amarelo surgir de uma vez
+      veu.style.cssText = 'position:absolute;inset:0;background:var(--ink);z-index:5;pointer-events:none'; hero.append(veu);
+      gsap.to(veu, { opacity: 0, duration: 1.3, ease: 'power1.inOut', onComplete: () => veu.remove() });
+      gsap.fromTo(alvos, { opacity: 0 }, { opacity: 1, duration: 1.1, stagger: .22, delay: .25, ease: 'power1.out', clearProps: 'opacity' });
+    }
     if (ancora) requestAnimationFrame(() => { ScrollTrigger.refresh(); ancora.scrollIntoView(); });
   };
   (document.fonts?.ready || Promise.resolve()).then(() => requestAnimationFrame(intro));
@@ -137,6 +145,16 @@ function init(){
     fotoDe[j] = (fotoDe[j] + 1) % SITE.fotos[j].length;
     const velha = jans[j].firstElementChild, nova = fotoJan(j, fotoDe[j]), sobe = j === 1 ? -402 : 402; jans[j].append(nova);
     const tl = wtl = gsap.timeline({ defaults: { ease: E }, onComplete: () => { velha.remove(); wtl = null; } });
+    if (REDUCED){ // sem movimento: palavra e foto trocam por fusão suave (só opacidade)
+      const dePrev = letras(prev), deNova = letras(wi);
+      gsap.set(nova, { y: 0, opacity: 0 });
+      tl.to(dePrev, { opacity: 0, duration: .35, ease: 'power1.out' }, 0)
+        .to(nova, { opacity: 1, duration: .9, ease: 'power1.inOut' }, 0)
+        .set(dePrev, { yPercent: 130, opacity: 1 }, .35)
+        .set(word, { width: larg(wi) }, .35)
+        .fromTo(deNova, { yPercent: 0, opacity: 0 }, { opacity: 1, duration: .45, ease: 'power1.in' }, .35);
+      preparaProxima(); return;
+    }
     tl.to(letras(prev), { yPercent: -130, duration: .28, stagger: .014, ease: 'power3.in' }, 0)
       .to(word, { width: larg(wi), duration: .42, ease: 'power3.inOut' }, .16)
       .fromTo(letras(wi), { yPercent: 130 }, { yPercent: 0, duration: .5, stagger: .02 }, .34)
